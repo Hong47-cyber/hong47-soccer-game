@@ -7,10 +7,15 @@
 import { buildDossier } from './vendor/makefun-game.ts';
 import { cpSync, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const OUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-const GAME_DIR = 'game';
-const SHOTS_DIR = 'screenshots';
+// The grader runs `node /bot/main.ts` from working directory `/`, never /bot,
+// so the game and screenshots must be found beside this file, not beside the
+// working directory (the kit starter does the same with `here`).
+const REPO_DIR = fileURLToPath(new URL('.', import.meta.url));
+const GAME_DIR = join(REPO_DIR, 'game');
+const SHOTS_DIR = join(REPO_DIR, 'screenshots');
 
 const DOSSIER_CAPS = {
   text_max_bytes: 163840,
